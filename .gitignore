@@ -1,0 +1,41 @@
+﻿.vs/
+bin/
+obj/
+
+
+## Build-output
+[Bb]in/
+[Oo]bj/
+
+## Visual Studio-filer
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Rider / JetBrains
+.idea/
+*.sln.iml
+
+## VS Code
+.vscode/
+
+## NuGet
+*.nupkg
+**/packages/*
+!**/packages/build/
+
+## Testresultater
+[Tt]est[Rr]esult*/
+*.trx
+
+## Diverse midlertidige filer
+*.tmp
+*.log
+*.cache
+
+## Styresystem-specifikke filer
+.DS_Store
+Thumbs.db
+*~
