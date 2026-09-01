@@ -1,7 +1,4 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using Spectre.Console;
 
 class Program
@@ -19,6 +16,7 @@ class Program
                     .AddChoices(
                         "Opgave 1 - Butik",
                         "Opgave 2 - Skolebibliotek",
+                        "Opgave 3 - Collections og Exceptions",
                         "Afslut"));
 
             switch (choice)
@@ -31,10 +29,13 @@ class Program
                     Opgave2.Run();
                     break;
 
+                case "Opgave 3 - Collections og Exceptions":
+                    Opgave3.Run();
+                    break;
+
                 case "Afslut":
                     return;
             }
         }
     }
 }
-

@@ -1,3 +1,4 @@
+using System;
 using Spectre.Console;
 
 class Opgave2
@@ -155,11 +156,37 @@ class Book
         }
     }
 
-    public string Isbn { get { return _isbn; } }
+    public string Isbn
+    {
+        get
+        {
+            return _isbn;
+        }
+    }
 
-    public int PublicationYear { get { return _publicationYear; } }
+    public int PublicationYear
+    {
+        get
+        {
+            return _publicationYear;
+        }
+    }
 
-    public bool IsOnLoan { get { return _isOnLoan; } }
+    public bool IsOnLoan
+    {
+        get
+        {
+            return _isOnLoan;
+        }
+    }
+
+    public bool IsBorrowed
+    {
+        get
+        {
+            return _isOnLoan;
+        }
+    }
 
     public void CheckOut()
     {
@@ -173,6 +200,11 @@ class Book
 
     public void Return()
     {
+        if (!_isOnLoan)
+        {
+            throw new InvalidOperationException($"Bogen '{_title}' er ikke udlånt.");
+        }
+
         _isOnLoan = false;
     }
 }
