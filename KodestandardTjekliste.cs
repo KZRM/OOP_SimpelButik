@@ -17,6 +17,7 @@ class Program
                         "Opgave 1 - Butik",
                         "Opgave 2 - Skolebibliotek",
                         "Opgave 3 - Collections og Exceptions",
+                        "Opgave 4 - Arv og polymorfi",
                         "Afslut"));
 
             switch (choice)
@@ -31,6 +32,10 @@ class Program
 
                 case "Opgave 3 - Collections og Exceptions":
                     Opgave3.Run();
+                    break;
+
+                case "Opgave 4 - Arv og polymorfi":
+                    Opgave4.Run();
                     break;
 
                 case "Afslut":

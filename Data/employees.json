@@ -1,0 +1,43 @@
+[
+  {
+    "employeeType": "salaried",
+    "name": "Anders Hansen",
+    "employeeId": "M1001",
+    "hireDate": "2020-03-01",
+    "baseSalary": 32500,
+    "bonus": 2500
+  },
+  {
+    "employeeType": "salaried",
+    "name": "Sara Jensen",
+    "employeeId": "M1002",
+    "hireDate": "2022-08-15",
+    "baseSalary": 30000,
+    "bonus": 1500
+  },
+  {
+    "employeeType": "hourly",
+    "name": "Mikkel Nielsen",
+    "employeeId": "M1003",
+    "hireDate": "2024-01-10",
+    "hourlyRate": 185,
+    "hoursWorked": 160
+  },
+  {
+    "employeeType": "hourly",
+    "name": "Amina Pedersen",
+    "employeeId": "M1004",
+    "hireDate": "2023-05-20",
+    "hourlyRate": 195,
+    "hoursWorked": 145.5
+  },
+  {
+    "employeeType": "director",
+    "name": "Line Sørensen",
+    "employeeId": "M1005",
+    "hireDate": "2017-09-01",
+    "baseSalary": 50000,
+    "bonus": 5000,
+    "companyCarAllowance": 4000
+  }
+]

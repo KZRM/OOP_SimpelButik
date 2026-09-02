@@ -71,14 +71,19 @@ class Opgave1
             List<string> wareChoices = AvailableWares.Select(w => w.Name).ToList();
             wareChoices.Add("Afslut ordre");
 
-            string selectedName = SelectWareOrBack(wareChoices);
+            string? selectedName = SelectWareOrBack(wareChoices);
 
             if (selectedName is null || selectedName == "Afslut ordre")
             {
                 break;
             }
 
-            Ware selectedWare = FindWare(selectedName);
+            Ware? selectedWare = FindWare(selectedName);
+
+            if (selectedWare is null)
+            {
+                continue;
+            }
 
             int quantity = AnsiConsole.Prompt(
                 new TextPrompt<int>("Indtast antal:")
@@ -87,7 +92,7 @@ class Opgave1
                         ? ValidationResult.Success()
                         : ValidationResult.Error("[red]Antal skal være større end 0[/]")));
 
-            order.Lines.Add(new OrderLine { Ware = selectedWare, Quantity = quantity });
+            order.Lines.Add(new OrderLine(selectedWare, quantity));
             AnsiConsole.MarkupLine($"[green]Tilføjet:[/] {quantity} x {selectedWare.Name}");
         }
 
@@ -136,7 +141,7 @@ class Opgave1
         Console.ReadLine();
     }
 
-    static string SelectWareOrBack(List<string> choices)
+    static string? SelectWareOrBack(List<string> choices)
     {
         int selectedIndex = 0;
         ConsoleKey pressedKey;
@@ -150,7 +155,7 @@ class Opgave1
 
 
             /// Tager bruger navigations input: 
-            ConsoleKeyInfo keyInfo = AnsiConsole.Console.Input.ReadKey(intercept: true).Value;
+            ConsoleKeyInfo keyInfo = AnsiConsole.Console.Input.ReadKey(intercept: true) ?? default;
             pressedKey = keyInfo.Key;
 
             if (pressedKey == ConsoleKey.UpArrow)
@@ -186,36 +191,9 @@ class Opgave1
         }
     }
 
-    static Ware FindWare(string name)
+    static Ware? FindWare(string name)
     {
         /// Checker om vare med navn eksistere (Ville have lavet med vareID, men opgaven specificerede navn) 
         return AvailableWares.FirstOrDefault(ware => string.Equals(ware.Name, name, StringComparison.OrdinalIgnoreCase));
     }
-}
-
-
-class Order
-{
-    public List<OrderLine> Lines { get; set; } = new List<OrderLine>();
-}
-
-class OrderLine
-{
-    public Ware Ware { get; set; }
-    public int Quantity { get; set; }
-}
-
-class Ware
-{
-    public string Name { get; set; }
-    public decimal BasePrice { get; set; }
-}
-
-class Customer
-{
-    public string name { get; set; }
-    public string phoneNumber { get; set; }
-    public string email { get; set; }
-    public string address { get; set; }
-    public List<Order> Orders { get; set; } = new List<Order>();
 }
