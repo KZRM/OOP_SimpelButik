@@ -18,6 +18,7 @@ class Program
                         "Opgave 2 - Skolebibliotek",
                         "Opgave 3 - Collections og Exceptions",
                         "Opgave 4 - Arv og polymorfi",
+                        "Opgave 6 - UML og løs kobling",
                         "Afslut"));
 
             switch (choice)
@@ -36,6 +37,10 @@ class Program
 
                 case "Opgave 4 - Arv og polymorfi":
                     Opgave4.Run();
+                    break;
+
+                case "Opgave 6 - UML og løs kobling":
+                    Opgave6.Run();
                     break;
 
                 case "Afslut":

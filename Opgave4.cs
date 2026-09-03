@@ -1,20 +1,19 @@
 using Spectre.Console;
-using System;
-using System.Reflection.Metadata;
 using System.Text.Json;
 
 class Opgave4
 {
     static List<Employee> Employees = new List<Employee>();
 
-    /// Polymorfi ses i foreach-loopet, hvor CalculateSalary() og Description()
-    /// kaldes gennem en Employee-reference, men opfører sig forskelligt afhængigt af objektets type.
-    ///
-    /// Uden virtual og override ville Employee-versionerne blive kaldt.
-    ///
-    /// Svar på kontrolspørgsmål:
-    /// Nej, fordi bonusmetoderne har forskellige parametre og ikke bruger arv. Derfor bruges overload.
-    
+    // Polymorfien ses i foreach-loopet, hvor CalculateSalary() og Description()
+    // kaldes gennem en Employee-reference, men giver forskellig adfærd afhængigt af objektets type.
+    // Uden virtual og override ville Employee-versionen blive kaldt gennem Employee-referencen.
+    // De afledte klassers forskellige lønberegninger ville derfor ikke blive brugt polymorfisk.
+    // Compileren vælger den korrekte CalculateBonus-overload ud fra argumenternes antal og typer.
+    // Det sker ved kompilering, før programmet kører.
+    // Override kunne ikke bruges til bonusopgaven, fordi override kræver arv og samme metodesignatur.
+    // Overload bruger samme navn, men forskellige parameterlister.
+
     public static void Run()
     {
         try
